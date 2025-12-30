@@ -25,6 +25,12 @@
                 {% else %}
                     <a class="nav-link" href="{% url 'login' %}">Войти</a>
                     <a class="nav-link" href="{% url 'register' %}">Регистрация</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'social:begin' 'google-oauth2' %}" 
+                           style="background-color: #4285F4; color: white; border-radius: 4px; padding: 5px 10px;">
+                            <i class="bi bi-google"></i> Войти через Google
+                        </a>
+                    </li>
                 {% endif %}
             </div>
         </div>

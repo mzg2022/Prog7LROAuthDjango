@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import include, path  # include - для подключения других URL-конфигураций
 from django.contrib.auth import views as auth_views
 from polls import views as polls_views
-from django.views.generic import RedirectView  # ДОБАВЬ ЭТУ СТРОЧКУ
+from django.views.generic import RedirectView
 
 urlpatterns = [
     # Главная страница - переадресация на опросы
@@ -42,4 +42,7 @@ urlpatterns = [
     
     # Регистрация
     path('accounts/register/', polls_views.register, name='register'),
+
+    # Новые URL для OAuth
+    path('auth/', include('social_django.urls', namespace='social')),
 ]
